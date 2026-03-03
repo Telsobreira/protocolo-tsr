@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev -- --port 3001)",
+      "Bash(export PATH=\"/usr/local/bin:/opt/homebrew/bin:$PATH\")",
+      "Bash(git config --global user.email)",
+      "Bash(git config --global user.name)",
+      "Bash(security find-internet-password -s github.com)",
+      "Bash(security find-internet-password -s github.com -w)"
+    ]
+  }
+}

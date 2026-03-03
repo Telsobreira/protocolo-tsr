@@ -1,0 +1,206 @@
+/* ===========================
+   PROTOCOLO TSR — Global CSS
+   =========================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Paleta 1: Quiz (Foco / Modo Noturno) ─────────────────── */
+  --palette-navy: #2B2D42;
+  /* grafite suave — superfícies */
+  --palette-light: #E8ECEF;
+  /* cinza neblina — fundo claro alt */
+  --palette-slate: #6C7A89;
+  /* azul ardósia — bordas / não selecionado */
+  --palette-warm: #A39B98;
+  /* taupe — detalhes / texto sec. */
+
+  /* ── Paleta 2: Resultado (Acolhimento / Transição) ────────── */
+  --color-sage: #A3B18A;
+  /* verde sálvia — botão avançar */
+  --color-sage-dark: #8a9872;
+  /* hover do sálvia */
+  --color-serene: #A0C4FF;
+  /* azul sereno — destaques resultado */
+  --color-pink: #FAD2E1;
+  /* rosa pálido — empatia / icons */
+  --color-sand: #E5D9C5;
+  /* areia quente — aquece o design */
+
+  /* ── Backgrounds ──────────────────────────────────────────── */
+  --bg: #1e2033;
+  /* escuro derivado do navy */
+  --surface: #2B2D42;
+  /* card principal */
+  --surface-2: #323550;
+  /* hover / elevated */
+  --surface-3: #3a3d5a;
+  /* selecionado sutil */
+
+  /* ── Texto (dica de ouro: branco levemente acinzentado) ───── */
+  --text-primary: #F5F5F5;
+  /* não agride a vista no fundo escuro */
+  --text-secondary: #A39B98;
+  /* taupe — corpo de texto */
+  --text-muted: #6C7A89;
+  /* ardósia — labels / placeholders */
+
+  /* ── Accent (CTA de compra — mantém urgência) ─────────────── */
+  --accent: #E02020;
+  --accent-dark: #b81a1a;
+  --accent-glow: rgba(224, 32, 32, 0.15);
+
+  /* ── Bordas ───────────────────────────────────────────────── */
+  --border: #3a3d58;
+  --border-hover: #6C7A89;
+  /* ardósia no hover */
+
+  /* ── Status ───────────────────────────────────────────────── */
+  --success: #A3B18A;
+  /* usa sálvia como sucesso */
+
+  /* ── Radius ───────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ── Tipografia (fontes nativas do SO) ────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Utilities */
+.container {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Button Base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(224, 32, 32, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: #333;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Botão de Avanço — Verde Sálvia (navegar no quiz) ─────── */
+.btn-advance {
+  background: var(--color-sage);
+  color: #1e2033;
+}
+
+.btn-advance:hover {
+  background: var(--color-sage-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(163, 177, 138, 0.3);
+}
+
+.btn-advance:active {
+  transform: translateY(0);
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
