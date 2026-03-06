@@ -1,0 +1,86 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 48px 0 32px;
+    text-align: center;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(163, 177, 138, 0.12);
+    border: 1.5px solid rgba(163, 177, 138, 0.3);
+    color: var(--color-sage);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 380px;
+}
+
+.title {
+    font-size: clamp(1.3rem, 4vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.body {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.statBox {
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--color-sage);
+    border-radius: var(--radius-md);
+}
+
+.statText {
+    font-size: 0.88rem;
+    color: var(--color-sage);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.continueBtn {
+    padding: 14px 28px;
+    width: 100%;
+    max-width: 320px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+}
+
+.progressTrack {
+    width: 100%;
+    max-width: 280px;
+    height: 3px;
+    background: var(--surface-3);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progressBar {
+    height: 100%;
+    background: var(--color-sage);
+    border-radius: 3px;
+}
+
+@media (max-width: 420px) {
+    .wrapper {
+        padding: 36px 0 24px;
+        gap: 20px;
+    }
+}

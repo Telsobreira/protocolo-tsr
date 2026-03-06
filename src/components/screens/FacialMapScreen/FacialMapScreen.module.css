@@ -1,0 +1,145 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 0 24px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    margin: 0 auto;
+    padding: 4px 14px;
+    background: rgba(163, 177, 138, 0.12);
+    border: 1px solid rgba(163, 177, 138, 0.3);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-sage);
+}
+
+.title {
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.subtitle {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+/* Photo / silhouette */
+.imageContainer {
+    display: flex;
+    justify-content: center;
+}
+
+.photoWrapper {
+    position: relative;
+    max-width: 320px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.photo {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+}
+
+.overlayCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.silhouetteWrapper {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.silhouetteSvg {
+    width: 180px;
+    height: 216px;
+}
+
+/* Score bars */
+.scoresSection {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.scoreRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scoreLabel {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    width: 140px;
+    flex-shrink: 0;
+}
+
+.scoreTrack {
+    flex: 1;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.scoreFill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.scoreValue {
+    font-size: 0.82rem;
+    font-weight: 700;
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Conclusion */
+.conclusion {
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.conclusionText {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.conclusionText strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}

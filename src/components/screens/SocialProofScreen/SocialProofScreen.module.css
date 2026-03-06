@@ -1,0 +1,139 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 0 24px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+}
+
+.title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.statValue {
+    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+    font-weight: 900;
+    color: var(--color-sage);
+    letter-spacing: -0.02em;
+}
+
+.statLabel {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+/* Testimonials */
+.testimonials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.testimonialCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.testimonialHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(163, 177, 138, 0.15);
+    border: 1px solid rgba(163, 177, 138, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-sage);
+    flex-shrink: 0;
+}
+
+.testimonialMeta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.testimonialName {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.testimonialAge {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.stars {
+    font-size: 0.85rem;
+    color: #f0c040;
+    letter-spacing: 1px;
+}
+
+.testimonialText {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    font-style: italic;
+}
+
+@media (max-width: 420px) {
+    .stats {
+        gap: 7px;
+    }
+
+    .statItem {
+        padding: 10px 6px;
+    }
+}

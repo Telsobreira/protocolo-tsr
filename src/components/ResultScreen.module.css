@@ -130,3 +130,18 @@
     color: var(--color-sage);
     /* ícones de confiança em sálvia */
 }
+
+@media (max-width: 420px) {
+    .wrapper {
+        padding: 24px 0 20px;
+        gap: 18px;
+    }
+
+    .resultCard {
+        padding: 20px 16px;
+    }
+
+    .trustRow {
+        gap: 12px;
+    }
+}

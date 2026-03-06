@@ -9,7 +9,7 @@
     top: 0;
     z-index: 50;
     padding: 16px 20px;
-    background: rgba(43, 45, 66, 0.92);
+    background: rgba(233, 221, 207, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -21,10 +21,19 @@
 .logo {
     display: flex;
     align-items: center;
-    gap: 4px;
-    font-size: 1.1rem;
+    gap: 8px;
+    font-size: clamp(26px, 6vw, 50px);
     font-weight: 900;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.logoImg {
+    height: clamp(46px, 10vw, calc(50px + 1cm));
+    width: auto;
+    mix-blend-mode: multiply;
+    flex-shrink: 0;
+    margin-top: clamp(4px, 1vw, 1cm);
 }
 
 .logoText {

@@ -1,135 +1,313 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import IntroScreen from "@/components/IntroScreen";
+import GenderScreen from "@/components/screens/GenderScreen";
 import QuestionStep from "@/components/QuestionStep";
+import ValidationScreen from "@/components/screens/ValidationScreen";
 import LeadForm from "@/components/LeadForm";
-import ResultScreen from "@/components/ResultScreen";
-import { QUESTIONS, calculateResult } from "@/lib/quiz-data";
-import type { QuizOption, LeadData, ResultProfile } from "@/lib/types";
+import PhotoCaptureScreen from "@/components/screens/PhotoCaptureScreen";
+import LoadingScreen from "@/components/screens/LoadingScreen";
+import FacialMapScreen from "@/components/screens/FacialMapScreen";
+import EvolutionScreen from "@/components/screens/EvolutionScreen";
+import SocialProofScreen from "@/components/screens/SocialProofScreen";
+import PlanScreen from "@/components/screens/PlanScreen";
+import OfferScreen from "@/components/screens/OfferScreen";
+import { SCREENS } from "@/lib/screens";
+import { QUESTIONS, VALIDATION_SCREENS } from "@/lib/quiz-data";
+import { resolveQuestion } from "@/lib/gender-utils";
+import type { GlobalQuizState, Gender, QuizOption, LeadData, FaceAnalysisResult } from "@/lib/types";
 import styles from "./page.module.css";
 
-type Step = "intro" | "quiz" | "lead" | "result";
+const INITIAL_STATE: GlobalQuizState = {
+    started: false,
+    screenIndex: 0,
+    direction: 1,
+    gender: null,
+    answers: {},
+    selectedOption: null,
+    photoUrl: null,
+    faceAnalysis: null,
+    leadData: null,
+    leadName: "",
+    atmInlineShowing: false,
+};
+
+const slideVariants = {
+    enter: (d: number) => ({ x: d > 0 ? 60 : -60, opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (d: number) => ({ x: d > 0 ? -60 : 60, opacity: 0 }),
+};
 
 export default function QuizPage() {
-    const [step, setStep] = useState<Step>("intro");
-    const [currentQuestion, setCurrentQuestion] = useState(0);
-    const [answers, setAnswers] = useState<Record<number, QuizOption>>({});
-    const [selectedOption, setSelectedOption] = useState<QuizOption | null>(null);
-    const [direction, setDirection] = useState(1);
-    const [leadName, setLeadName] = useState("");
-    const [result, setResult] = useState<ResultProfile | null>(null);
+    const [state, setState] = useState<GlobalQuizState>(INITIAL_STATE);
+    const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const clearTimer = () => {
+        if (advanceTimer.current) {
+            clearTimeout(advanceTimer.current);
+            advanceTimer.current = null;
+        }
+    };
+
+    const advance = useCallback(() => {
+        setState((prev) => ({
+            ...prev,
+            screenIndex: prev.screenIndex + 1,
+            direction: 1,
+            selectedOption: null,
+            atmInlineShowing: false,
+        }));
+    }, []);
+
+    // ── Handlers ────────────────────────────────────────────────────
 
     const handleStart = useCallback(() => {
-        setStep("quiz");
+        setState((prev) => ({ ...prev, started: true }));
     }, []);
 
-    const handleSelectOption = useCallback((option: QuizOption) => {
-        setSelectedOption(option);
+    const handleGender = useCallback((gender: Gender) => {
+        setState((prev) => ({ ...prev, gender, screenIndex: prev.screenIndex + 1, direction: 1 }));
     }, []);
 
-    const handleNext = useCallback(() => {
-        if (!selectedOption) return;
+    const handleAnswer = useCallback(
+        (option: QuizOption) => {
+            clearTimer();
+            const screen = SCREENS[state.screenIndex];
 
-        const questionId = QUESTIONS[currentQuestion].id;
-        const newAnswers = { ...answers, [questionId]: selectedOption };
-        setAnswers(newAnswers);
-        setSelectedOption(null);
-        setDirection(1);
+            if (screen.isAtm) {
+                // Tela 10: mostrar validação inline, depois avançar
+                setState((prev) => ({
+                    ...prev,
+                    selectedOption: option,
+                    atmInlineShowing: true,
+                    answers: { ...prev.answers, [screen.questionId!]: option },
+                }));
+                advanceTimer.current = setTimeout(() => {
+                    setState((prev) => ({
+                        ...prev,
+                        screenIndex: prev.screenIndex + 1,
+                        direction: 1,
+                        selectedOption: null,
+                        atmInlineShowing: false,
+                    }));
+                }, 2500);
+                return;
+            }
 
-        if (currentQuestion < QUESTIONS.length - 1) {
-            setCurrentQuestion((prev) => prev + 1);
-        } else {
-            // All questions answered → go to lead form
-            setStep("lead");
-        }
-    }, [selectedOption, answers, currentQuestion]);
-
-    const handleLeadSubmit = useCallback(
-        (data: LeadData) => {
-            setLeadName(data.name);
-            const profile = calculateResult(answers);
-            setResult(profile);
-            setStep("result");
+            setState((prev) => ({ ...prev, selectedOption: option }));
+            advanceTimer.current = setTimeout(() => {
+                setState((prev) => ({
+                    ...prev,
+                    screenIndex: prev.screenIndex + 1,
+                    direction: 1,
+                    selectedOption: null,
+                    answers: { ...prev.answers, [screen.questionId!]: option },
+                }));
+            }, 420);
         },
-        [answers]
+        [state.screenIndex]
     );
+
+    const handleBack = useCallback(() => {
+        clearTimer();
+        let idx = state.screenIndex - 1;
+        // Pular telas que não permitem voltar
+        while (idx >= 0 && !SCREENS[idx].allowBack) {
+            idx--;
+        }
+        if (idx < 0) return;
+        const prevScreen = SCREENS[idx];
+        const prevAnswer = prevScreen.questionId ? state.answers[prevScreen.questionId] ?? null : null;
+        setState((prev) => ({
+            ...prev,
+            screenIndex: idx,
+            direction: -1,
+            selectedOption: prevAnswer,
+            atmInlineShowing: false,
+        }));
+    }, [state.screenIndex, state.answers]);
+
+    const handleLeadSubmit = useCallback((data: LeadData) => {
+        setState((prev) => ({
+            ...prev,
+            leadData: data,
+            leadName: data.name,
+            screenIndex: prev.screenIndex + 1,
+            direction: 1,
+        }));
+    }, []);
+
+    const handlePhotoCapture = useCallback((dataUrl: string) => {
+        setState((prev) => ({
+            ...prev,
+            photoUrl: dataUrl || null,
+            screenIndex: prev.screenIndex + 1,
+            direction: 1,
+        }));
+    }, []);
+
+    const handleLoadingComplete = useCallback((result: FaceAnalysisResult) => {
+        setState((prev) => ({
+            ...prev,
+            faceAnalysis: result,
+            screenIndex: prev.screenIndex + 1,
+            direction: 1,
+        }));
+    }, []);
+
+    // ── Render ───────────────────────────────────────────────────────
+
+    if (!state.started) {
+        return (
+            <main className={styles.main}>
+                <Header />
+                <div className={styles.container}>
+                    <IntroScreen onStart={handleStart} />
+                </div>
+                <Footer />
+            </main>
+        );
+    }
+
+    const screen = SCREENS[state.screenIndex];
+
+    const renderScreen = () => {
+        switch (screen.type) {
+            case 'gender':
+                return <GenderScreen onSelect={handleGender} />;
+
+            case 'question':
+            case 'question-image':
+            case 'question-list': {
+                const raw = QUESTIONS.find((q) => q.id === screen.questionId)!;
+                const question = resolveQuestion(raw, state.gender);
+                return (
+                    <QuestionStep
+                        question={question}
+                        questionNumber={screen.questionNumber!}
+                        totalQuestions={12}
+                        selectedOption={state.selectedOption}
+                        onAnswer={handleAnswer}
+                        onBack={handleBack}
+                        direction={state.direction}
+                        gender={state.gender}
+                        variant={screen.type}
+                        isAtm={screen.isAtm}
+                        atmInlineShowing={state.atmInlineShowing}
+                    />
+                );
+            }
+
+            case 'validation': {
+                const raw = VALIDATION_SCREENS[screen.validationKey!];
+                return (
+                    <ValidationScreen
+                        data={raw}
+                        gender={state.gender}
+                        autoAdvanceMs={screen.autoAdvanceMs ?? 3500}
+                        onComplete={advance}
+                    />
+                );
+            }
+
+            case 'lead':
+                return <LeadForm onSubmit={handleLeadSubmit} />;
+
+            case 'photo':
+                return (
+                    <PhotoCaptureScreen
+                        onCapture={handlePhotoCapture}
+                        onSkip={() => handlePhotoCapture('')}
+                    />
+                );
+
+            case 'loading':
+                return (
+                    <LoadingScreen
+                        gender={state.gender}
+                        photoUrl={state.photoUrl}
+                        onComplete={handleLoadingComplete}
+                    />
+                );
+
+            case 'facial-map':
+                return (
+                    <FacialMapScreen
+                        gender={state.gender}
+                        photoUrl={state.photoUrl}
+                        faceAnalysis={state.faceAnalysis}
+                        onContinue={advance}
+                    />
+                );
+
+            case 'evolution':
+                return (
+                    <EvolutionScreen
+                        gender={state.gender}
+                        photoUrl={state.photoUrl}
+                        faceAnalysis={state.faceAnalysis}
+                        onContinue={advance}
+                    />
+                );
+
+            case 'social-proof':
+                return <SocialProofScreen gender={state.gender} onContinue={advance} />;
+
+            case 'plan':
+                return <PlanScreen gender={state.gender} onContinue={advance} />;
+
+            case 'offer':
+                return <OfferScreen gender={state.gender} leadName={state.leadName} />;
+
+            default:
+                return null;
+        }
+    };
+
+    const showProgress = screen.showProgress;
 
     return (
         <main className={styles.main}>
-            {/* Logo / Brand */}
-            <header className={styles.header}>
-                <div className={styles.logo}>
-                    <span className={styles.logoText}>Protocolo</span>
-                    <span className={styles.logoAccent}>TSR</span>
-                </div>
-            </header>
-
+            <Header />
             <div className={styles.container}>
-                <AnimatePresence mode="wait">
-                    {step === "intro" && (
-                        <motion.div
-                            key="intro"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <IntroScreen onStart={handleStart} />
-                        </motion.div>
-                    )}
-
-                    {step === "quiz" && (
-                        <motion.div
-                            key="quiz"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <QuestionStep
-                                question={QUESTIONS[currentQuestion]}
-                                questionNumber={currentQuestion + 1}
-                                totalQuestions={QUESTIONS.length}
-                                selectedOption={selectedOption}
-                                onSelect={handleSelectOption}
-                                onNext={handleNext}
-                                direction={direction}
-                            />
-                        </motion.div>
-                    )}
-
-                    {step === "lead" && (
-                        <motion.div
-                            key="lead"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <LeadForm onSubmit={handleLeadSubmit} />
-                        </motion.div>
-                    )}
-
-                    {step === "result" && result && (
-                        <motion.div
-                            key="result"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <ResultScreen result={result} leadName={leadName} />
-                        </motion.div>
-                    )}
+                <AnimatePresence mode="wait" custom={state.direction}>
+                    <motion.div
+                        key={state.screenIndex}
+                        custom={state.direction}
+                        variants={slideVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        transition={{ duration: 0.28, ease: "easeInOut" }}
+                        style={showProgress ? undefined : { width: '100%' }}
+                    >
+                        {renderScreen()}
+                    </motion.div>
                 </AnimatePresence>
             </div>
-
-            {/* Footer */}
-            <footer className={styles.footer}>
-                <p>© 2025 Protocolo TSR. Todos os direitos reservados.</p>
-            </footer>
+            <Footer />
         </main>
+    );
+}
+
+function Header() {
+    return (
+        <header className={styles.header}>
+            <div className={styles.logo}>
+                <span className={styles.logoText}>Protocolo</span>
+                <span className={styles.logoAccent}>TSR</span>
+                <img src="/logo.png" alt="Logo TSR" className={styles.logoImg} />
+            </div>
+        </header>
+    );
+}
+
+function Footer() {
+    return (
+        <footer className={styles.footer}>
+            <p>© 2025 Protocolo TSR. Todos os direitos reservados.</p>
+        </footer>
     );
 }

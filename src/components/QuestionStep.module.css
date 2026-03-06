@@ -5,7 +5,7 @@
     padding: 32px 0 24px;
 }
 
-/* Progress */
+/* ── Progress ──────────────────────────────────────────────── */
 .progressSection {
     display: flex;
     flex-direction: column;
@@ -13,8 +13,8 @@
 }
 
 .progressHeader {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
 }
 
@@ -22,12 +22,14 @@
     font-size: 0.8rem;
     color: var(--text-muted);
     font-weight: 500;
+    text-align: center;
 }
 
 .progressPercent {
     font-size: 0.8rem;
     color: var(--color-sage);
     font-weight: 700;
+    text-align: right;
 }
 
 .progressTrack {
@@ -41,10 +43,10 @@
     height: 100%;
     background: linear-gradient(90deg, var(--color-sage-dark), var(--color-sage));
     border-radius: 4px;
-    box-shadow: 0 0 8px rgba(163, 177, 138, 0.4);
+    box-shadow: 0 0 8px rgba(163, 177, 138, 0.3);
 }
 
-/* Question */
+/* ── Question ──────────────────────────────────────────────── */
 .questionBlock {
     display: flex;
     flex-direction: column;
@@ -52,13 +54,21 @@
 }
 
 .questionText {
-    font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+    font-size: clamp(1.1rem, 3.5vw, 1.3rem);
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: -0.01em;
+    color: var(--text-primary);
 }
 
-/* Options */
+.questionSubtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: -8px;
+}
+
+/* ── Options — variant: question (default) ─────────────────── */
 .optionsGrid {
     display: flex;
     flex-direction: column;
@@ -92,7 +102,7 @@
 
 .optionCard.selected {
     border-color: var(--color-sage);
-    background: rgba(163, 177, 138, 0.1);
+    background: rgba(163, 177, 138, 0.08);
     color: var(--text-primary);
 }
 
@@ -116,7 +126,7 @@
 .optionCard.selected .optionLetter {
     background: var(--color-sage);
     border-color: var(--color-sage);
-    color: #1e2033;
+    color: #0d0d0f;
 }
 
 .optionText {
@@ -131,7 +141,7 @@
     height: 20px;
     border-radius: 50%;
     background: var(--color-sage);
-    color: #1e2033;
+    color: #0d0d0f;
     flex-shrink: 0;
     margin-left: auto;
     align-self: center;
@@ -142,7 +152,194 @@
     height: 11px;
 }
 
-/* Next Button */
-.nextBtn {
+/* ── Options — variant: question-image (2×2 grid) ──────────── */
+.optionsImageGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.optionImageCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--font-sans);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    position: relative;
+}
+
+.optionImageCard:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-2);
+}
+
+.optionImageCard.selected {
+    border-color: var(--color-sage);
+    background: rgba(163, 177, 138, 0.08);
+    color: var(--text-primary);
+}
+
+.optionImageThumb {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-3);
+}
+
+.optionImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.optionImgFallback {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-3);
+}
+
+.optionImageLabel {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+.imageSelectedMark {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-sage);
+}
+
+/* ── Options — variant: question-list ──────────────────────── */
+.optionListCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    width: 100%;
+}
+
+.optionListCard:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-2);
+}
+
+.optionListCard.selected {
+    border-color: var(--color-sage);
+    background: rgba(163, 177, 138, 0.08);
+    color: var(--text-primary);
+}
+
+.optionListThumb {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-3);
+    flex-shrink: 0;
+}
+
+.optionListImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── ATM inline validation ─────────────────────────────────── */
+.atmBox {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.atmInner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(163, 177, 138, 0.1);
+    border: 1px solid rgba(163, 177, 138, 0.3);
+    border-radius: var(--radius-md);
+}
+
+.atmIcon {
+    font-size: 1.1rem;
+    color: var(--color-sage);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.atmText {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ── Back Button ───────────────────────────────────────────── */
+.backBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+}
+
+.backBtn:hover {
+    color: var(--text-secondary);
+}
+
+.backPlaceholder {
+    display: inline-block;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 420px) {
+    .wrapper {
+        padding: 20px 0 16px;
+        gap: 20px;
+    }
+
+    .optionCard {
+        padding: 13px 12px;
+        gap: 10px;
+    }
+
+    .optionsImageGrid {
+        gap: 8px;
+    }
+
+    .optionImageCard {
+        padding: 10px 8px;
+    }
 }

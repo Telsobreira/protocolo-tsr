@@ -33,9 +33,8 @@ export default function IntroScreen({ onStart }: IntroScreenProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
             >
-                Descubra o potencial real{" "}
-                <span className={styles.highlight}>do seu rosto</span>{" "}
-                em 2 minutos
+                Descubra o que está travando a definição{" "}
+                <span className={styles.highlight}>do seu rosto</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -45,32 +44,9 @@ export default function IntroScreen({ onStart }: IntroScreenProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45, duration: 0.5 }}
             >
-                Responda 8 perguntas rápidas e receba um diagnóstico personalizado
-                com o que está travando sua aparência — e o que mudar primeiro.
+                Faça o diagnóstico gratuito e receba um plano personalizado para
+                transformar sua estrutura facial.
             </motion.p>
-
-            {/* Stats row */}
-            <motion.div
-                className={styles.stats}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-            >
-                <div className={styles.statItem}>
-                    <span className={styles.statNumber}>8</span>
-                    <span className={styles.statLabel}>perguntas</span>
-                </div>
-                <div className={styles.statDivider} />
-                <div className={styles.statItem}>
-                    <span className={styles.statNumber}>2min</span>
-                    <span className={styles.statLabel}>para completar</span>
-                </div>
-                <div className={styles.statDivider} />
-                <div className={styles.statItem}>
-                    <span className={styles.statNumber}>100%</span>
-                    <span className={styles.statLabel}>gratuito</span>
-                </div>
-            </motion.div>
 
             {/* CTA */}
             <motion.div
@@ -105,7 +81,7 @@ export default function IntroScreen({ onStart }: IntroScreenProps) {
                     ))}
                 </div>
                 <p className={styles.socialProofText}>
-                    <strong>+5.000 homens</strong> já fizeram esse diagnóstico
+                    <strong>+5.000 pessoas</strong> já fizeram esse diagnóstico
                 </p>
             </motion.div>
         </motion.div>

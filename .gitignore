@@ -3,3 +3,10 @@ node_modules/
 .env
 .env.local
 .env*.local
+.vercel
+
+certificates
+
+.DS_Store
+tsconfig.tsbuildinfo
+.claude/

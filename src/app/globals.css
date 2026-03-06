@@ -34,36 +34,40 @@
   /* areia quente — aquece o design */
 
   /* ── Backgrounds ──────────────────────────────────────────── */
-  --bg: #1e2033;
-  /* escuro derivado do navy */
-  --surface: #2B2D42;
-  /* card principal */
-  --surface-2: #323550;
+  --bg: #E9DDCF;
+  /* areia quente — fundo principal */
+  --surface: #F5F0E9;
+  /* card principal — off-white quente */
+  --surface-2: #EDE6DB;
   /* hover / elevated */
-  --surface-3: #3a3d5a;
+  --surface-3: #E5DDD0;
   /* selecionado sutil */
 
-  /* ── Texto (dica de ouro: branco levemente acinzentado) ───── */
-  --text-primary: #F5F5F5;
-  /* não agride a vista no fundo escuro */
-  --text-secondary: #A39B98;
-  /* taupe — corpo de texto */
-  --text-muted: #6C7A89;
-  /* ardósia — labels / placeholders */
+  /* ── Texto ────────────────────────────────────────────────── */
+  --text-primary: #1a1a1a;
+  /* quase preto — alto contraste no fundo claro */
+  --text-secondary: #5a5a5a;
+  /* cinza médio escuro */
+  --text-muted: #8a8a8a;
+  /* cinza apagado — labels / placeholders */
 
   /* ── Accent (CTA de compra — mantém urgência) ─────────────── */
   --accent: #E02020;
   --accent-dark: #b81a1a;
-  --accent-glow: rgba(224, 32, 32, 0.15);
+  --accent-glow: rgba(224, 32, 32, 0.12);
 
   /* ── Bordas ───────────────────────────────────────────────── */
-  --border: #3a3d58;
-  --border-hover: #6C7A89;
-  /* ardósia no hover */
+  --border: #D4C9B8;
+  /* borda warm */
+  --border-hover: #A39B98;
+  /* taupe no hover */
 
   /* ── Status ───────────────────────────────────────────────── */
   --success: #A3B18A;
   /* usa sálvia como sucesso */
+
+  /* ── Overlay ──────────────────────────────────────────────── */
+  --overlay: rgba(0, 0, 0, 0.6);
 
   /* ── Radius ───────────────────────────────────────────────── */
   --radius-sm: 6px;
@@ -174,7 +178,7 @@ body {
 }
 
 .btn-primary:disabled {
-  background: #333;
+  background: var(--border);
   color: var(--text-muted);
   cursor: not-allowed;
   transform: none;

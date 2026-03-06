@@ -1,0 +1,115 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 32px 0 24px;
+    text-align: center;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Circular camera / preview */
+.circleContainer {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 2px solid rgba(163, 177, 138, 0.5);
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.previewImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Camera unavailable fallback */
+.fallbackContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.fallbackIcon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.fallbackText {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* Hidden elements */
+.hiddenCanvas {
+    display: none;
+}
+
+.hiddenInput {
+    display: none;
+}
+
+/* Action buttons */
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+.primaryBtn {
+    width: 100%;
+    font-size: 1rem;
+    padding: 16px 24px;
+}
+
+.ghostBtn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 24px;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+}
+
+.ghostBtn:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-2);
+}
